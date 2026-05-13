@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" role="application" aria-label="Snake game">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__title">Snake</div>
+          <div class="brand__sub">Arrow keys / WASD • Swipe • Space to pause</div>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <div class="stat">
+            <div class="stat__label">Score</div>
+            <div class="stat__value" id="score">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">High</div>
+            <div class="stat__value" id="highScore">0</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="board" aria-label="Game board">
+          <div class="board__frame">
+            <canvas
+              id="game"
+              width="600"
+              height="600"
+              aria-label="Snake game canvas"
+              role="img"
+            ></canvas>
+          </div>
+        </section>
+
+        <aside class="panel" aria-label="Controls and settings">
+          <div class="panel__section">
+            <div class="panel__title">Controls</div>
+            <div class="panel__row">
+              <button class="btn btn--primary" id="startBtn" type="button">Start</button>
+              <button class="btn" id="pauseBtn" type="button">Pause</button>
+              <button class="btn" id="restartBtn" type="button">Restart</button>
+            </div>
+            <div class="statusLine" id="statusLine" aria-live="polite">Ready</div>
+            <div class="panel__hint">
+              Tip: you can also click/tap the board to pause/resume.
+            </div>
+          </div>
+
+          <div class="panel__section">
+            <div class="panel__title">Settings</div>
+            <label class="field">
+              <span class="field__label">Speed</span>
+              <select class="field__control" id="speedSelect" aria-label="Game speed">
+                <option value="slow">Slow</option>
+                <option value="normal" selected>Normal</option>
+                <option value="fast">Fast</option>
+                <option value="insane">Insane</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">Grid</span>
+              <select class="field__control" id="gridSelect" aria-label="Grid size">
+                <option value="16">16 × 16</option>
+                <option value="20" selected>20 × 20</option>
+                <option value="24">24 × 24</option>
+                <option value="30">30 × 30</option>
+              </select>
+            </label>
+            <label class="field field--toggle">
+              <span class="field__label">Walls</span>
+              <input class="toggle" id="wallsToggle" type="checkbox" checked />
+            </label>
+            <label class="field field--toggle">
+              <span class="field__label">Sound</span>
+              <input class="toggle" id="soundToggle" type="checkbox" checked />
+            </label>
+          </div>
+
+          <div class="panel__section panel__section--pad">
+            <div class="panel__title">Touch Pad</div>
+            <div class="dpad" aria-label="Directional controls">
+              <button class="dpad__btn dpad__btn--up" data-dir="up" type="button" aria-label="Up">
+                ▲
+              </button>
+              <button class="dpad__btn dpad__btn--left" data-dir="left" type="button" aria-label="Left">
+                ◀
+              </button>
+              <button class="dpad__btn dpad__btn--right" data-dir="right" type="button" aria-label="Right">
+                ▶
+              </button>
+              <button class="dpad__btn dpad__btn--down" data-dir="down" type="button" aria-label="Down">
+                ▼
+              </button>
+              <button class="dpad__btn dpad__btn--center" id="tapBtn" type="button" aria-label="Pause or resume">
+                ⏯
+              </button>
+            </div>
+          </div>
+
+          <div class="panel__footer">
+            <div class="kbd">
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+              <span class="kbd__spacer"></span>
+              <kbd>Space</kbd> pause
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script defer src="app.js"></script>
+  </body>
+</html>
